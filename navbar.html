@@ -22,44 +22,27 @@
     </a>
 
     <nav aria-label="القائمة الرئيسية" class="hidden lg:block">
-      <ul class="flex items-center gap-7 text-[16px]">
+      <ul class="flex items-center gap-6 text-[16px] xl:gap-7">
+        <li class="nav-item relative"><a href="/" class="nav-link">الرئيسية</a></li>
         <li class="nav-item relative" data-page="services">
           <a href="/services/" class="nav-link">الخدمات<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
-          <div class="nav-drop">
-            <a href="/services/">كل الخدمات</a>
+          <div class="nav-drop grid w-[520px] grid-cols-2 gap-1">
+            <a href="/services/moving-within-riyadh/" data-page="within">نقل عفش داخل الرياض</a>
+            <a href="/services/villa-apartment-moving/" data-page="va">نقل الشقق والفلل</a>
             <a href="/services/disassembly-assembly/" data-page="da">فك وتركيب الأثاث</a>
             <a href="/services/furniture-packing/" data-page="pk">تغليف العفش</a>
-            <a href="/services/furniture-storage/" data-page="st">تخزين العفش</a>
             <a href="/services/dyna-moving-truck/" data-page="dy">الدينا وسيارات النقل</a>
-            <a href="/services/villa-apartment-moving/" data-page="va">نقل الشقق والفلل</a>
             <a href="/services/office-moving/" data-page="of">نقل المكاتب</a>
             <a href="/services/ac-moving/" data-page="ac">فك ونقل المكيفات</a>
-          </div>
-        </li>
-        <li class="nav-item relative" data-page="within">
-          <a href="/moving-within-riyadh/" class="nav-link">داخل الرياض<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
-          <div class="nav-drop">
-            <a href="/moving-within-riyadh/">نقل عفش داخل الرياض</a>
-            <a href="/moving-within-riyadh/north-riyadh/" data-page="north">شمال الرياض</a>
-            <a href="/moving-within-riyadh/east-riyadh/" data-page="east">شرق الرياض</a>
-            <a href="/moving-within-riyadh/west-riyadh/" data-page="west">غرب الرياض</a>
-            <a href="/moving-within-riyadh/south-riyadh/" data-page="south">جنوب الرياض</a>
-          </div>
-        </li>
-        <li class="nav-item relative" data-page="cities">
-          <a href="/moving-from-riyadh/" class="nav-link">بين المدن<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
-          <div class="nav-drop">
-            <a href="/moving-from-riyadh/">كل المدن</a>
-            <a href="/moving-from-riyadh/jeddah/" data-page="jeddah">جدة</a>
-            <a href="/moving-from-riyadh/dammam/" data-page="dammam">الدمام والخبر</a>
-            <a href="/moving-from-riyadh/makkah/" data-page="makkah">مكة</a>
-            <a href="/moving-from-riyadh/madinah/" data-page="madinah">المدينة المنورة</a>
-            <a href="/moving-from-riyadh/qassim/" data-page="qassim">القصيم</a>
+            <a href="/services/furniture-storage/" data-page="st">تخزين العفش</a>
+            <a href="/moving-from-riyadh/" data-page="cities">النقل من الرياض إلى المدن</a>
+            <a href="/services/" class="bg-primary-50">كل الخدمات</a>
           </div>
         </li>
         <li class="nav-item relative" data-page="prices"><a href="/prices/" class="nav-link">الأسعار</a></li>
         <li class="nav-item relative" data-page="blog"><a href="/blog/" class="nav-link">المدونة</a></li>
         <li class="nav-item relative" data-page="about"><a href="/about/" class="nav-link">من نحن</a></li>
+        <li class="nav-item relative" data-page="contact"><a href="/contact/" class="nav-link">تواصل معنا</a></li>
       </ul>
     </nav>
 
@@ -73,34 +56,25 @@
       <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-xl border border-line [&::-webkit-details-marker]:hidden" aria-label="القائمة"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <nav aria-label="القائمة الرئيسية (الموبايل)" class="absolute inset-x-0 top-full max-h-[calc(100dvh-70px)] overflow-y-auto border-b border-line bg-white px-5 pb-6 shadow-lg">
         <ul>
+          <li class="border-b border-line py-2"><a href="/" class="block py-1.5 font-bold text-primary no-underline">الرئيسية</a></li>
           <li class="border-b border-line py-2" data-page="services">
-            <a href="/services/" class="block py-1.5 font-bold text-primary no-underline">كل الخدمات</a>
-            <ul class="ps-4">
-              <li data-page="da"><a href="/services/disassembly-assembly/" class="block py-1.5 text-primary no-underline">فك وتركيب الأثاث</a></li>
-              <li data-page="pk"><a href="/services/furniture-packing/" class="block py-1.5 text-primary no-underline">تغليف العفش</a></li>
-              <li data-page="st"><a href="/services/furniture-storage/" class="block py-1.5 text-primary no-underline">تخزين العفش</a></li>
-              <li data-page="dy"><a href="/services/dyna-moving-truck/" class="block py-1.5 text-primary no-underline">الدينا وسيارات النقل</a></li>
-              <li data-page="va"><a href="/services/villa-apartment-moving/" class="block py-1.5 text-primary no-underline">نقل الشقق والفلل</a></li>
-              <li data-page="of"><a href="/services/office-moving/" class="block py-1.5 text-primary no-underline">نقل المكاتب</a></li>
-              <li data-page="ac"><a href="/services/ac-moving/" class="block py-1.5 text-primary no-underline">فك ونقل المكيفات</a></li>
+            <a href="/services/" class="block py-1.5 font-bold text-primary no-underline">الخدمات</a>
+            <ul class="grid grid-cols-2 ps-2">
+              <li data-page="within"><a href="/services/moving-within-riyadh/" class="block py-1.5 text-[15px] text-primary no-underline">نقل داخل الرياض</a></li>
+              <li data-page="va"><a href="/services/villa-apartment-moving/" class="block py-1.5 text-[15px] text-primary no-underline">نقل الشقق والفلل</a></li>
+              <li data-page="da"><a href="/services/disassembly-assembly/" class="block py-1.5 text-[15px] text-primary no-underline">فك وتركيب الأثاث</a></li>
+              <li data-page="pk"><a href="/services/furniture-packing/" class="block py-1.5 text-[15px] text-primary no-underline">تغليف العفش</a></li>
+              <li data-page="dy"><a href="/services/dyna-moving-truck/" class="block py-1.5 text-[15px] text-primary no-underline">الدينا وسيارات النقل</a></li>
+              <li data-page="of"><a href="/services/office-moving/" class="block py-1.5 text-[15px] text-primary no-underline">نقل المكاتب</a></li>
+              <li data-page="ac"><a href="/services/ac-moving/" class="block py-1.5 text-[15px] text-primary no-underline">فك ونقل المكيفات</a></li>
+              <li data-page="st"><a href="/services/furniture-storage/" class="block py-1.5 text-[15px] text-primary no-underline">تخزين العفش</a></li>
+              <li data-page="cities"><a href="/moving-from-riyadh/" class="block py-1.5 text-[15px] text-primary no-underline">النقل بين المدن</a></li>
             </ul>
-          </li>
-          <li class="border-b border-line py-2" data-page="within">
-            <a href="/moving-within-riyadh/" class="block py-1.5 font-bold text-primary no-underline">نقل عفش داخل الرياض</a>
-            <ul class="ps-4">
-              <li data-page="north"><a href="/moving-within-riyadh/north-riyadh/" class="block py-1.5 text-primary no-underline">شمال الرياض</a></li>
-              <li data-page="east"><a href="/moving-within-riyadh/east-riyadh/" class="block py-1.5 text-primary no-underline">شرق الرياض</a></li>
-              <li data-page="west"><a href="/moving-within-riyadh/west-riyadh/" class="block py-1.5 text-primary no-underline">غرب الرياض</a></li>
-              <li data-page="south"><a href="/moving-within-riyadh/south-riyadh/" class="block py-1.5 text-primary no-underline">جنوب الرياض</a></li>
-            </ul>
-          </li>
-          <li class="border-b border-line py-2" data-page="cities">
-            <a href="/moving-from-riyadh/" class="block py-1.5 font-bold text-primary no-underline">النقل بين المدن</a>
           </li>
           <li class="border-b border-line py-2" data-page="prices"><a href="/prices/" class="block py-1.5 font-bold text-primary no-underline">الأسعار</a></li>
           <li class="border-b border-line py-2" data-page="blog"><a href="/blog/" class="block py-1.5 font-bold text-primary no-underline">المدونة</a></li>
           <li class="border-b border-line py-2" data-page="about"><a href="/about/" class="block py-1.5 font-bold text-primary no-underline">من نحن</a></li>
-          <li class="py-2" data-page="contact"><a href="/contact/" class="block py-1.5 font-bold text-primary no-underline">اتصل بنا</a></li>
+          <li class="py-2" data-page="contact"><a href="/contact/" class="block py-1.5 font-bold text-primary no-underline">تواصل معنا</a></li>
         </ul>
       </nav>
     </details>
