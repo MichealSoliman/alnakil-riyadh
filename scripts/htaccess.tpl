@@ -12,8 +12,8 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://{{HOST}}%{REQUEST_URI} [L,R=301,NE]
 
 # 2) ملفات التطوير ليست جزءًا من الموقع: 404 للزوار وGoogle
-RewriteRule ^(node_modules|scripts|reports|\.cache|\.vscode)(/|$) - [R=404,L]
-RewriteRule ^(package(-lock)?\.json|tailwind\.config\.js|navbar\.html|footer\.html|\.gitignore|assets/css/tailwind\.css)$ - [R=404,L]
+RewriteRule ^(node_modules|scripts|reports|dist|\.cache|\.vscode)(/|$) - [R=404,L]
+RewriteRule ^(package(-lock)?\.json|tailwind\.config\.js|navbar\.html|footer\.html|vercel\.json|\.gitignore|assets/css/tailwind\.css)$ - [R=404,L]
 RewriteRule \.md$ - [R=404,L]
 
 # 3) صفحات موجودة لم تُعتمد للنشر بعد (مسودات)
