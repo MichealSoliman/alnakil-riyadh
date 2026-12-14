@@ -107,6 +107,21 @@ function cardsHtml(p, args) {
     .join("")}</ul>`;
 }
 
+// صورة المشاركة (og:image) وصورة المقال في Schema: أكبر نسخة من أول صورة محتوى في <main>، وإلا الصورة الافتراضية
+const DEFAULT_IMAGE = { src: "/assets/images/packed-majlis-living-room-960.webp", width: 960, height: 730, alt: "عفش مغلف بالكامل وجاهز للنقل" };
+function shareImage(root) {
+  const img = root.querySelectorAll("main img").find((i) => /\.(webp|jpe?g|png)$/.test(i.getAttribute("src") || "") && !/logo/.test(i.getAttribute("src")));
+  if (!img) return DEFAULT_IMAGE;
+  const w0 = Number(img.getAttribute("width")), h0 = Number(img.getAttribute("height"));
+  let best = { src: img.getAttribute("src"), w: w0 };
+  for (const c of (img.getAttribute("srcset") || "").split(",")) {
+    const [src, d] = c.trim().split(/\s+/);
+    const w = parseInt(d, 10);
+    if (src && w > best.w) best = { src, w };
+  }
+  return { src: best.src, width: best.w, height: Math.round((h0 * best.w) / w0), alt: img.getAttribute("alt") || DEFAULT_IMAGE.alt };
+}
+
 function headHtml(ctx, schemaJson) {
   const p = ctx.page;
   const canonical = abs(ctx, p.path);
@@ -127,7 +142,14 @@ ${isErr ? "" : `<meta property="og:type" content="${p.type === "article" ? "arti
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(p.title)}">
 ${p.description ? `<meta property="og:description" content="${esc(p.description)}">` : ""}
-<meta property="og:url" content="${esc(canonical)}">`}
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(abs(ctx, ctx.image.src))}">
+<meta property="og:image:width" content="${ctx.image.width}">
+<meta property="og:image:height" content="${ctx.image.height}">
+<meta property="og:image:alt" content="${esc(ctx.image.alt)}">
+${p.type === "article" && p.published ? `<meta property="article:published_time" content="${p.published}">
+<meta property="article:modified_time" content="${p.lastmod || p.published}">` : ""}
+<meta name="twitter:card" content="summary_large_image">`}
 ${HAS_FAVICON ? `<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/images/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">` : '<link rel="icon" href="data:,">'}
@@ -207,6 +229,7 @@ for (const p of existing) {
   const root = parse(html, { comment: true });
   applyData(ctx, root);
   const h1s = root.querySelectorAll("h1");
+  ctx.image = p.ogImage || shareImage(root);
   const pageForSchema = { ...p, h1: h1s[0] ? h1s[0].text.trim() : p.h1 };
   const schemaJson = schema.build({ ...ctx, page: pageForSchema }, trail(p));
   const headEl = root.querySelector("head");

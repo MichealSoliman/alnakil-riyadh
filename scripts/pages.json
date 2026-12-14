@@ -331,7 +331,13 @@
       "card": "المادة المناسبة لكل قطعة، من الكنب إلى الصيني.",
       "published": "2026-12-14",
       "lastmod": "2026-12-14",
-      "icon": "doc"
+      "icon": "doc",
+      "ogImage": {
+        "src": "/assets/images/packing-furniture-stretch-wrap-960.webp",
+        "width": 960,
+        "height": 1169,
+        "alt": "تغليف الأثاث بالنايلون قبل النقل"
+      }
     },
     {
       "id": "a_fridge",
@@ -347,7 +353,13 @@
       "card": "خطوات التجهيز والحمل وإعادة التشغيل بأمان.",
       "published": "2026-12-14",
       "lastmod": "2026-12-14",
-      "icon": "doc"
+      "icon": "doc",
+      "ogImage": {
+        "src": "/assets/images/wrapped-fridge-appliances-960.webp",
+        "width": 960,
+        "height": 960,
+        "alt": "ثلاجة وأجهزة مغلفة وجاهزة للنقل"
+      }
     },
     {
       "id": "a_dyna",
@@ -395,7 +407,13 @@
       "card": "فك الخزائن والرخام وتغليفها وتركيبها من جديد.",
       "published": "2026-12-14",
       "lastmod": "2026-12-14",
-      "icon": "doc"
+      "icon": "doc",
+      "ogImage": {
+        "src": "/assets/images/wrapped-bedroom-dresser-720.webp",
+        "width": 720,
+        "height": 960,
+        "alt": "قطعة أثاث خشبية مغلفة قبل النقل"
+      }
     },
     {
       "id": "a_boxes",

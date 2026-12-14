@@ -92,6 +92,7 @@ function build(ctx, trail) {
       "@id": url + "#article",
       headline: p.h1,
       description: p.description || undefined,
+      image: ctx.image ? { "@type": "ImageObject", url: abs(ctx, ctx.image.src), width: ctx.image.width, height: ctx.image.height } : undefined,
       datePublished: p.published || undefined,
       dateModified: p.lastmod || p.published || undefined,
       inLanguage: "ar",
