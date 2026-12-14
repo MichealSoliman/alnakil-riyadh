@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="شعار الناقل">
+  <rect width="64" height="64" rx="14" fill="#102d31"/>
+  <path d="M14 48C20 34 30 46 39 33" fill="none" stroke="#e9a23b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7.5"/>
+  <circle cx="14" cy="48" r="5" fill="#e9a23b"/>
+  <path d="M35 25.5 45.5 16 56 25.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38.5 24V36.5A1.5 1.5 0 0 0 40 38H51A1.5 1.5 0 0 0 52.5 36.5V24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="43.2" y="29.5" width="4.6" height="8.5" rx="1" fill="#e9a23b"/>
+</svg>

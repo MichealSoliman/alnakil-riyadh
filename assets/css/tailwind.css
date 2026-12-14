@@ -1,0 +1,250 @@
+/* مصدر Tailwind (v4). الناتج: style.css في جذر الموقع (npm run build). لا CDN (D10).
+   القيم (الألوان والقياسات) في tailwind.config.js فقط. */
+@import "tailwindcss" source(none);
+@config "../../tailwind.config.js";
+/* يفحص كل صفحات الموقع (يتجاهل node_modules والملفات في .gitignore) ما عدا التقارير */
+@source "../..";
+@source not "../../reports";
+@source "../js";
+@source "../../scripts/build.js";
+
+/* Cairo مستضاف محليًا (D46، ترخيص SIL OFL). ملف عربي + ملف لاتيني (الأرقام)، ويحمّل المتصفح ما يحتاجه فقط */
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("/assets/fonts/cairo-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("/assets/fonts/cairo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; scroll-behavior: smooth; }
+  body {
+    @apply bg-white font-sans text-primary antialiased;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+  @media (min-width: 1024px) { body { font-size: 18px; } }
+  h1, h2, h3, h4 { @apply font-extrabold; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { @apply text-accent-ink underline-offset-4; }
+  a:hover { @apply underline; }
+  /* الروابط داخل النص مسطرة: لا نعتمد على اللون وحده (WCAG 1.4.1) */
+  main :is(p, li, td, dd) a:not(.btn):not(.card) { @apply font-semibold underline decoration-accent decoration-2; }
+  :focus-visible { @apply rounded-md outline-3 outline-offset-3 outline-accent; }
+  ::selection { @apply bg-accent-soft; }
+  img, svg { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 lg:px-8; }
+
+  /* ===== الأزرار ===== */
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-btn border-2 border-transparent px-6 py-2.5 text-[16px] font-bold leading-snug no-underline transition duration-200; }
+  .btn:hover { @apply -translate-y-0.5 no-underline; }
+  .btn svg { @apply size-5 shrink-0; }
+  .btn-accent { @apply bg-accent text-primary shadow-[0_8px_20px_-6px_rgba(233,162,59,.55)]; }
+  .btn-accent:hover { @apply bg-accent-600; }
+  .btn-primary { @apply bg-primary text-white; }
+  .btn-primary:hover { @apply bg-primary-700; }
+  .btn-wa { @apply bg-wa text-primary shadow-[0_8px_20px_-6px_rgba(37,211,102,.5)]; }
+  .btn-outline { @apply border-primary/20 bg-white text-primary; }
+  .btn-outline:hover { @apply border-primary; }
+  .btn-ghost { @apply border-white/35 bg-white/5 text-white; }
+  .btn-ghost:hover { @apply border-white bg-white/10; }
+  .btn-sm { @apply min-h-10 px-4 py-1.5 text-[15px]; }
+  .btn-lg { @apply min-h-14 px-8 text-lg; }
+
+  /* ===== العناوين والأقسام ===== */
+  .kicker { @apply mb-3 inline-flex items-center gap-2 text-[15px] font-bold text-accent-ink; }
+  .kicker::before { content: ""; @apply h-[3px] w-7 rounded-full bg-accent; }
+  .page-hero .kicker, .on-dark .kicker { @apply text-accent; }
+  .section { @apply py-16 lg:py-24; }
+  .section-sm { @apply py-12 lg:py-16; }
+  .section-title { @apply text-[27px] leading-[1.35] lg:text-[40px] lg:leading-[1.3]; }
+  .section-head { @apply mb-10 max-w-3xl lg:mb-12; }
+  .section-head p { @apply mt-4 text-lg leading-[1.9] text-muted; }
+  .section-head.center { @apply mx-auto text-center; }
+  .section-head.center .kicker { @apply justify-center; }
+  .lead-text { @apply text-lg leading-[2] text-primary/90 lg:text-[19px]; }
+  .muted-text { @apply text-muted; }
+  .bg-tint { @apply bg-surface; }
+  .on-dark { @apply bg-primary text-white; }
+  .on-dark .section-head p, .on-dark .muted-text { @apply text-soft-ink; }
+
+  /* نص طويل داخل الأقسام */
+  .rich > * + * { @apply mt-5; }
+  .rich h3 { @apply mt-9 text-xl font-extrabold lg:text-[23px]; }
+  .rich p { @apply text-primary/85; }
+  .rich ul { @apply list-disc space-y-2 ps-6 marker:text-accent; }
+  .rich ol { @apply list-decimal space-y-2 ps-6 marker:font-bold; }
+
+  /* ===== الشريط العلوي والقائمة ===== */
+  .topbar { @apply hidden bg-primary-900 text-sm text-footer-ink lg:block; }
+  .topbar a { @apply text-white no-underline hover:text-accent; }
+  .site-header { @apply sticky top-0 z-30 border-b border-line/70 bg-white/95 backdrop-blur; }
+  .nav-link { @apply relative flex items-center gap-1 py-2 font-bold text-primary no-underline; }
+  .nav-link::after { content: ""; @apply absolute inset-x-0 -bottom-0.5 h-[3px] scale-x-0 rounded-full bg-accent transition-transform; }
+  .nav-link:hover { @apply no-underline; }
+  .nav-link:hover::after, .nav-item:focus-within > .nav-link::after { @apply scale-x-100; }
+  .nav-drop { @apply invisible absolute start-0 top-full z-40 mt-3 min-w-64 rounded-2xl border border-line bg-white p-2 opacity-0 transition-opacity; }
+  .nav-item:hover > .nav-drop, .nav-item:focus-within > .nav-drop { @apply visible opacity-100 shadow-[0_20px_40px_-12px_rgba(16,45,49,.25)]; }
+  .nav-item::after { content: ""; @apply absolute inset-x-0 top-full h-3; }
+  .nav-drop a { @apply flex items-center gap-2 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-primary no-underline; }
+  .nav-drop a::before { content: ""; @apply size-1.5 rounded-full bg-accent; }
+  .nav-drop a:hover { @apply bg-primary-50 no-underline; }
+
+  /* ===== أزرار التواصل العائمة (كل الصفحات وكل الشاشات) ===== */
+  .float-cta { @apply fixed bottom-5 end-5 z-40 flex flex-col gap-3 lg:bottom-7 lg:end-7; }
+  .float-btn { @apply relative grid size-12 place-items-center lg:size-14 rounded-full text-white no-underline shadow-[0_10px_25px_-5px_rgba(10,30,33,.45)] transition duration-200; }
+  .float-btn:hover { @apply scale-105 no-underline; }
+  .float-btn svg { @apply size-6 lg:size-7; }
+  .float-wa { @apply bg-wa text-primary; }
+  .float-wa::after { content: ""; @apply absolute inset-0 rounded-full border-2 border-wa; animation: pulse-ring 2.2s ease-out infinite; }
+  .float-tel { @apply bg-primary; }
+  .float-btn .float-label { @apply pointer-events-none absolute end-full me-3 hidden whitespace-nowrap rounded-lg bg-primary-900 px-3 py-1 text-sm font-bold text-white opacity-0 transition-opacity lg:block; }
+  .float-btn:hover .float-label { @apply opacity-100; }
+
+  /* ===== البطاقات ===== */
+  .card { @apply flex flex-col rounded-card border border-line bg-white p-6 text-primary no-underline transition duration-200; }
+  a.card:hover { @apply -translate-y-1 border-accent/60 no-underline shadow-[0_22px_40px_-18px_rgba(16,45,49,.35)]; }
+  .card-icon { @apply mb-4 grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-accent-soft to-white ring-1 ring-accent/25; }
+  .card-icon svg { @apply size-7 stroke-accent-ink; }
+  .card h3 { @apply text-xl; }
+  .card p { @apply mt-2 text-[15.5px] leading-7 text-muted; }
+  .card-more { @apply mt-auto inline-flex items-center gap-1 pt-4 text-[15px] font-bold text-accent-ink; }
+
+  /* صندوق "ملاحظة من الميدان" */
+  .field-note { @apply my-6 rounded-xl border-s-4 border-accent bg-accent-soft px-5 py-4; }
+  .field-note > strong:first-child { @apply mb-1 block; }
+
+  /* علامات المسودة: لا تُنشر (npm run check:prod) */
+  .todo { @apply rounded bg-yellow-200 px-1 text-sm font-bold text-yellow-900; }
+  .todo-block { @apply my-2 inline-flex rounded-full border border-dashed border-yellow-500 bg-yellow-50 px-3 py-0.5 text-xs leading-6 text-yellow-900; }
+  .confirm { @apply rounded-sm bg-yellow-400/30; }
+
+  /* ===== الأسئلة الشائعة ===== */
+  .faq details { @apply mb-3 rounded-2xl border border-line bg-white px-5 py-4 transition-colors; }
+  .faq details[open] { @apply border-accent/50 bg-accent-soft/40; }
+  .faq summary { @apply flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-bold; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; @apply grid size-8 shrink-0 place-items-center rounded-full bg-primary-50 text-xl leading-none text-primary; }
+  .faq details[open] summary::after { content: "−"; @apply bg-accent; }
+  .faq details > :not(summary) { @apply mt-3 leading-[1.9] text-muted; }
+  .faq-grid { @apply grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-16; }
+
+  /* نص المقالات */
+  .prose-ar { @apply max-w-[72ch]; }
+  .prose-ar > * + * { @apply mt-5; }
+  .prose-ar h2 { @apply mt-14 text-[26px] leading-snug lg:text-[32px]; }
+  .prose-ar h3 { @apply mt-9 text-xl font-extrabold lg:text-[23px]; }
+  .prose-ar p { @apply text-primary/85; }
+  .prose-ar ul { @apply list-disc space-y-2 ps-6 marker:text-accent; }
+  .prose-ar ol { @apply list-decimal space-y-2 ps-6 marker:font-bold marker:text-primary; }
+  .prose-ar table { @apply w-full border-collapse text-[15.5px]; }
+  .prose-ar th { @apply bg-primary p-3 text-start font-bold text-white; }
+  .prose-ar td { @apply border-b border-line p-3 align-top; }
+  .prose-ar blockquote { @apply rounded-2xl border-s-4 border-accent bg-accent-soft/60 px-6 py-4 font-semibold; }
+  .table-wrap { @apply overflow-x-auto rounded-[16px]; }
+
+  /* خط المسار: عنصر الهوية */
+  .route-line { @apply pointer-events-none absolute inset-0 size-full opacity-[.16]; }
+
+  /* ===== Hero ===== */
+  .page-hero { @apply relative overflow-hidden bg-primary text-white; background-image: radial-gradient(ellipse 60% 70% at 85% 0%, rgba(44,95,102,.55), transparent 70%), radial-gradient(ellipse 45% 60% at 0% 100%, rgba(233,162,59,.14), transparent 70%); }
+  .page-hero h1 { @apply text-[34px] leading-[1.3] lg:text-[54px] lg:leading-[1.22]; }
+  .page-hero h1 em { @apply not-italic text-accent; }
+  .hero-lead { @apply mt-5 max-w-xl text-lg leading-[1.95] text-soft-ink lg:text-[19px]; }
+  .hero-chips { @apply mt-7 flex flex-wrap gap-x-5 gap-y-2; }
+  .hero-chips li { @apply flex items-center gap-2 text-[15px] font-semibold text-soft-ink; }
+  .hero-chips li::before { content: ""; @apply size-5 shrink-0 rounded-full bg-accent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102d31' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E"); background-size: 13px; background-position: center; background-repeat: no-repeat; }
+  .hero-visual { @apply relative mx-auto w-full max-w-[520px]; }
+  .hero-visual::before { content: ""; @apply absolute -inset-3 rotate-[-3deg] rounded-[30px] border-2 border-dashed border-accent/40; }
+  .hero-media { @apply relative overflow-hidden rounded-[26px] ring-1 ring-white/15; }
+  .hero-badge { @apply absolute z-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-primary shadow-[0_18px_40px_-12px_rgba(0,0,0,.45)]; }
+  .hero-badge svg { @apply size-10 shrink-0 rounded-xl bg-accent p-2 text-primary; }
+  .hero-badge strong { @apply block text-[15px] leading-tight; }
+  .hero-badge span { @apply text-[13px] text-muted; }
+
+  .facts { @apply relative z-10 -mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4; }
+  .fact { @apply flex items-center gap-3 rounded-[18px] border border-line bg-white p-4 shadow-[0_14px_30px_-16px_rgba(16,45,49,.3)] lg:p-5; }
+  .fact svg { @apply size-11 shrink-0 rounded-xl bg-accent-soft p-2 text-accent-ink; }
+  .fact strong { @apply block text-[15.5px] leading-tight lg:text-base; }
+  .fact span { @apply text-[13.5px] leading-6 text-muted; }
+
+  .split { @apply grid items-start gap-10 lg:grid-cols-2 lg:gap-16; }
+
+  .checklist { @apply grid gap-3.5; }
+  .checklist li { @apply relative ps-9; }
+  .checklist li::before { content: ""; @apply absolute start-0 top-1.5 size-6 rounded-full bg-accent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23102d31' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E"); background-size: 16px; background-position: center; background-repeat: no-repeat; }
+  .xlist { @apply grid gap-3.5; }
+  .xlist li { @apply relative ps-9 text-muted; }
+  .xlist li::before { content: "×"; @apply absolute start-0 top-1 grid size-6 place-items-center rounded-full bg-primary-100 text-lg font-bold leading-none text-primary; }
+  .panel { @apply rounded-[22px] border border-line bg-white p-6 shadow-[0_18px_40px_-28px_rgba(16,45,49,.35)] lg:p-8; }
+  .panel-soft { @apply rounded-[22px] bg-surface p-6 lg:p-8; }
+  .panel-dark { @apply rounded-[22px] bg-primary p-6 text-white lg:p-8; }
+
+  .feature-grid { @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3; }
+  .feature { @apply rounded-[20px] border border-line bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_22px_40px_-20px_rgba(16,45,49,.3)]; }
+  .feature svg { @apply mb-4 size-14 rounded-2xl bg-primary p-3.5 text-accent; }
+  .feature h3 { @apply text-[19px] font-extrabold; }
+  .feature p { @apply mt-2 text-[15.5px] leading-7 text-muted; }
+
+  .vehicle { @apply flex flex-col rounded-[22px] border border-line bg-white p-7; }
+  .vehicle-tag { @apply mb-3 inline-block self-start rounded-full bg-primary px-3 py-0.5 text-sm font-bold text-white; }
+  .vehicle dl { @apply mt-4 grid gap-3 text-[15.5px]; }
+  .vehicle dt { @apply font-bold; }
+  .vehicle dd { @apply text-muted; }
+
+  .data-table { @apply w-full overflow-hidden rounded-[16px] border border-line text-[15.5px]; border-collapse: separate; border-spacing: 0; }
+  .data-table th { @apply bg-primary p-4 text-start font-bold text-white; }
+  .data-table td { @apply border-t border-line bg-white p-4 align-top; }
+  .data-table tr:nth-child(even) td { @apply bg-surface; }
+  .data-table td:first-child { @apply font-bold; }
+
+  .tips { @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3; counter-reset: tip; }
+  .tips li { @apply relative rounded-[20px] border border-line bg-white p-6 pt-16; counter-increment: tip; }
+  .tips li::before { content: counter(tip, arabic-indic); @apply absolute start-6 top-5 grid size-10 place-items-center rounded-xl bg-accent text-lg font-extrabold text-primary; }
+  .tips strong { @apply block text-[18px]; }
+  .tips span { @apply mt-2 block text-[15.5px] leading-7 text-muted; }
+
+  .stats { @apply grid grid-cols-2 gap-4; }
+  .stat { @apply rounded-[20px] border border-white/10 bg-white/5 p-6; }
+  .stat b { @apply block text-[34px] font-extrabold leading-tight text-accent lg:text-[42px]; }
+  .stat span { @apply text-soft-ink; }
+
+  .price-box { @apply relative overflow-hidden rounded-[26px] bg-primary p-8 text-white lg:p-10; }
+  .price-box .amount { @apply mt-1 block text-5xl font-extrabold text-accent lg:text-6xl; }
+
+  .gallery { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+  .gallery figure { @apply overflow-hidden rounded-[20px] border border-line bg-white; }
+  .gallery img { @apply aspect-[4/3] w-full object-cover transition duration-500; }
+  .gallery figure:hover img { @apply scale-105; }
+  .gallery figcaption { @apply p-4 text-[15px] text-muted; }
+
+  .cta-band { @apply relative overflow-hidden rounded-[28px] bg-primary px-6 py-10 text-white lg:px-14 lg:py-14; background-image: radial-gradient(ellipse 50% 80% at 100% 0%, rgba(233,162,59,.22), transparent 70%); }
+
+  .toc { @apply rounded-[20px] border border-line bg-surface p-6; }
+  .toc ol { @apply mt-3 list-decimal space-y-1.5 ps-5 text-[15.5px] marker:font-bold marker:text-accent-ink; }
+  .toc a { @apply font-semibold text-primary no-underline hover:text-accent-ink; }
+
+  .draft-banner { @apply bg-yellow-300 px-4 py-1.5 text-center text-sm font-bold text-yellow-950; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.55); opacity: 0; }
+}

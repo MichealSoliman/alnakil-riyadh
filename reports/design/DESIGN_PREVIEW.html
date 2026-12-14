@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>معاينة الهوية البصرية: شركة الناقل</title>
+<!-- معاينة فقط: في الإنتاج يُستضاف خط Cairo محليًا (woff2) ولا يُحمّل من Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#102d31; --primary-900:#0a1e21; --primary-700:#16404a; --primary-500:#2c5f66; --primary-100:#e3eeee; --primary-50:#f2f7f7;
+    --ink:#102d31; --muted:#4b6266; --line:#d5e2e2; --bg:#ffffff; --surface:#f6f9f9;
+    --wa:#25D366;
+    --accent:#E9A23B; --accent-ink:#9A6212; --accent-soft:#fdf3e3;
+    --radius:14px;
+  }
+  [data-accent="B"]{ --accent:#F2683C; --accent-ink:#C2410C; --accent-soft:#fdece6; }
+  [data-accent="C"]{ --accent:#34C38F; --accent-ink:#0F7A55; --accent-soft:#e6f7f0; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Cairo",system-ui,sans-serif;color:var(--ink);background:var(--surface);line-height:1.8;font-size:17px}
+  a{color:var(--accent-ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .doc-h{font-weight:800;font-size:28px;margin:56px 0 6px}
+  .doc-p{color:var(--muted);margin:0 0 20px;max-width:760px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+
+  /* switcher */
+  .switch{position:sticky;top:0;z-index:50;background:var(--primary);color:#fff;padding:12px 0}
+  .switch .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .switch button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:999px;padding:6px 16px;cursor:pointer;color:var(--primary)}
+  .switch button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--primary) inset}
+  .switch .lbl{font-weight:700;margin-inline-end:8px}
+
+  /* palette */
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .chip{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .chip i{display:block;height:72px}
+  .chip div{padding:8px 10px;font-size:13px}
+  .chip b{display:block;font-size:14px}
+  table.ct{width:100%;border-collapse:collapse;font-size:14px}
+  table.ct th,table.ct td{border-bottom:1px solid var(--line);padding:8px;text-align:start}
+  .ok{color:#0F7A55;font-weight:700}.bad{color:#b42318;font-weight:700}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background-color .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(16,45,49,.18)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .btn-accent{background:var(--accent);color:var(--primary)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-outline{background:#fff;color:var(--primary);border-color:var(--primary)}
+  .btn-wa{background:var(--wa);color:var(--primary)}
+  .btn svg{width:20px;height:20px}
+
+  /* type scale */
+  .t-h1{font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.3;margin:0}
+  .t-h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.4;margin:0}
+  .t-h3{font-weight:700;font-size:21px;line-height:1.5;margin:0}
+  .t-body{font-size:17px}
+  .t-small{font-size:14px;color:var(--muted)}
+
+  /* site mock */
+  .mock{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 20px 50px rgba(16,45,49,.10)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#fff;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--primary)}
+  .logo .mark{width:38px;height:38px;border-radius:10px;background:var(--primary);display:grid;place-items:center}
+  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+  .nav ul a{color:var(--ink);text-decoration:none}
+  .nav .cta{display:flex;gap:8px}
+  .nav .cta .btn{padding:8px 16px;font-size:15px}
+
+  .hero{position:relative;background:var(--primary);color:#fff;padding:64px 28px 72px;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+  .hero p.lead{color:#cfe0e0;font-size:19px;margin:18px 0 26px;max-width:560px}
+  .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .route-bg{position:absolute;inset:0;opacity:.18;pointer-events:none}
+  .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#cfe0e0}
+  .trust span{display:inline-flex;gap:6px;align-items:center}
+  .trust b{color:#fff}
+  .estimator{background:#fff;color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+  .estimator h3{margin:0 0 4px;font-size:20px}
+  .estimator .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .opt{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:600;font-size:15px;cursor:pointer}
+  .opt.on{border-color:var(--primary);background:var(--primary-50)}
+  .estimator .result{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+  .estimator .result b{font-size:18px;color:var(--primary)}
+
+  .section{padding:64px 28px}
+  .kicker{display:inline-block;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:10px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff;transition:border-color .15s, transform .15s, box-shadow .15s;text-decoration:none;color:inherit;display:block}
+  .card:hover{border-color:var(--primary-500);transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,45,49,.08)}
+  .card .ic{width:48px;height:48px;border-radius:12px;background:var(--primary-50);display:grid;place-items:center;margin-bottom:12px}
+  .card .ic svg{width:26px;height:26px;stroke:var(--primary)}
+  .card p{color:var(--muted);margin:6px 0 10px;font-size:15px}
+  .card .more{font-weight:700;color:var(--accent-ink);font-size:15px}
+
+  /* steps with route line motif */
+  .steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
+  .steps svg.line{position:absolute;top:22px;inset-inline:6%;width:88%;height:12px}
+  .step{position:relative;text-align:center;padding:0 6px}
+  .step .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--primary);display:grid;place-items:center;margin:0 auto 10px;font-weight:800;position:relative;z-index:1}
+  .step:last-child .dot{background:var(--accent);border-color:var(--accent)}
+  .step h4{margin:0;font-size:16px}
+  .step p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+  .note{border-inline-start:4px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin-top:28px}
+  .note b{display:block;margin-bottom:4px}
+
+  .faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#fff}
+  .faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+  .faq summary::after{content:"+";color:var(--accent-ink);font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"−"}
+
+  .footer{background:var(--primary-900);color:#b9cccc;padding:40px 28px;font-size:14px}
+  .footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .footer h5{color:#fff;margin:0 0 10px;font-size:15px}
+  .footer a{color:#b9cccc;text-decoration:none;display:block;margin:4px 0}
+
+  /* mobile mock */
+  .phones{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+  .phone{width:360px;height:740px;border-radius:40px;border:10px solid #0a1e21;overflow:hidden;position:relative;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.2)}
+  .phone .scr{height:100%;overflow:auto;padding-bottom:70px}
+  .phone .nav{padding:12px 16px}
+  .phone .hero{padding:30px 18px 36px}
+  .phone .hero .grid{grid-template-columns:1fr}
+  .phone .t-h1{font-size:30px}
+  .phone .hero p.lead{font-size:16px}
+  .phone .section{padding:32px 18px}
+  .phone .cards{grid-template-columns:1fr}
+  .bar{position:absolute;bottom:0;inset-inline:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+  .bar .btn{justify-content:center;padding:10px}
+  .burger{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}
+
+  .reco{background:var(--primary);color:#fff;border-radius:var(--radius);padding:22px 26px}
+  .reco b{color:var(--accent)}
+  @media (max-width:900px){.hero .grid,.cards,.footer .cols{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps svg.line{display:none}.nav ul{display:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-accent="A">
+
+<div class="switch">
+  <div class="wrap">
+    <span class="lbl">اللون المساعد:</span>
+    <button type="button" data-set="A" aria-pressed="true" style="background:#E9A23B">A. كهرماني ذهبي (مقترح)</button>
+    <button type="button" data-set="B" aria-pressed="false" style="background:#F2683C">B. مرجاني</button>
+    <button type="button" data-set="C" aria-pressed="false" style="background:#34C38F">C. نعناعي</button>
+    <span class="t-small" style="color:#cfe0e0">اختر لترى الصفحة كاملة باللون</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <h1 class="doc-h">معاينة الهوية البصرية: شركة الناقل</h1>
+  <p class="doc-p">نموذج للاعتماد قبل البرمجة. اللون الأساسي ثابت (<b>#102d31</b>)، وتبدّل الأزرار في الأعلى اللون المساعد. <b>الشعار والصور هنا رمزية</b>: سيُستبدل الشعار بالشعار الحقيقي (Q10)، والرسومات بصور حقيقية من عمليات الشركة. كل الأرقام في النموذج <b>أمثلة توضيحية</b> وليست بيانات.</p>
+
+  <!-- ============ PALETTE ============ -->
+  <h2 class="doc-h">1. الألوان</h2>
+  <div class="panel">
+    <div class="sw">
+      <div class="chip"><i style="background:#102d31"></i><div><b>Primary</b>#102d31: الخلفيات الداكنة، النصوص، الأزرار الثانوية</div></div>
+      <div class="chip"><i style="background:#0a1e21"></i><div><b>Primary 900</b>#0a1e21: التذييل</div></div>
+      <div class="chip"><i style="background:#2c5f66"></i><div><b>Primary 500</b>#2c5f66: حدود عند التمرير</div></div>
+      <div class="chip"><i style="background:#e3eeee"></i><div><b>Primary 100</b>#e3eeee</div></div>
+      <div class="chip"><i style="background:#f6f9f9"></i><div><b>Surface</b>#f6f9f9: خلفية الأقسام</div></div>
+      <div class="chip"><i style="background:var(--accent)"></i><div><b>Accent</b><span class="acc-hex">#E9A23B</span>: زر CTA الرئيسي، والتمييز</div></div>
+      <div class="chip"><i style="background:var(--accent-ink)"></i><div><b>Accent Ink</b><span class="acc-ink-hex">#9A6212</span>: الروابط والنص الملون على الأبيض</div></div>
+      <div class="chip"><i style="background:#25D366"></i><div><b>WhatsApp</b>#25D366: زر واتساب فقط</div></div>
+    </div>
+
+    <h3 class="t-h3" style="margin-top:24px">فحص التباين (WCAG 2.1: الحد الأدنى 4.5 للنص العادي، و3 للنص الكبير)</h3>
+    <table class="ct">
+      <thead><tr><th>الاستخدام</th><th>A كهرماني</th><th>B مرجاني</th><th>C نعناعي</th></tr></thead>
+      <tbody>
+        <tr><td>نص أساسي داكن فوق اللون المساعد (زر CTA)</td><td class="ok">6.73 ✓</td><td class="ok">4.73 ✓</td><td class="ok">6.48 ✓</td></tr>
+        <tr><td>نص أبيض فوق اللون المساعد</td><td class="bad">2.17 ✗</td><td class="bad">3.08 ✗</td><td class="bad">2.25 ✗</td></tr>
+        <tr><td>اللون المساعد فوق الخلفية الداكنة (عناصر مميزة)</td><td class="ok">6.73 ✓</td><td class="ok">4.73 ✓</td><td class="ok">6.48 ✓</td></tr>
+        <tr><td>درجة "Ink" الأغمق كنص أو رابط فوق الأبيض</td><td class="ok">5.08 ✓</td><td class="ok">5.18 ✓</td><td class="ok">5.34 ✓</td></tr>
+        <tr><td>تمييزه عن زر واتساب الأخضر</td><td class="ok">واضح</td><td class="ok">واضح</td><td class="bad">ملتبس (أخضر بجوار أخضر)</td></tr>
+        <tr><td>النص الأبيض فوق الأساسي #102d31</td><td colspan="3" class="ok">14.57 ✓</td></tr>
+      </tbody>
+    </table>
+    <p class="t-small" style="margin-top:12px"><b>القاعدة الناتجة:</b> الأزرار الملونة نصها داكن (#102d31) وليس أبيض. والروابط داخل النص تستخدم درجة "Ink" الأغمق.</p>
+  </div>
+
+  <div class="reco" style="margin-top:18px">
+    <b>التوصية: A (كهرماني ذهبي #E9A23B)</b>. هو اللون المكمّل للأخضر المزرق الداكن على دائرة الألوان، فيعطي أعلى بروز للأزرار (6.7) دون صخب. يوحي بالدفء والجودة دون أن يبدو "تخفيضات". يتميز بوضوح عن زر واتساب الأخضر. ويحافظ على هدوء الهوية الداكنة (ثقة وأمان). المرجاني (B) أكثر حيوية لكنه أقرب للطابع الترويجي. والنعناعي (C) يلتبس مع واتساب.
+  </div>
+
+  <!-- ============ TYPE ============ -->
+  <h2 class="doc-h">2. الخط والمقاسات</h2>
+  <div class="panel">
+    <p class="t-small">خط <b>Cairo</b> (متغير الوزن). نستخدم 4 أوزان فقط (400 و600 و700 و800)، ويُستضاف محليًا بصيغة woff2 مقصورة على الحروف العربية واللاتينية الأساسية، مع <code>font-display: swap</code>.</p>
+    <p class="t-h1">شركة نقل عفش بالرياض</p>
+    <p class="t-small">H1: 48px (Desktop) / 30px (Mobile)، وزن 800</p>
+    <p class="t-h2">ماذا تشمل خدمة النقل؟</p>
+    <p class="t-small">H2: 34px / 24px، وزن 800</p>
+    <p class="t-h3">فك وتركيب غرف النوم</p>
+    <p class="t-small">H3: 21px، وزن 700</p>
+    <p class="t-body">النص الأساسي بحجم 17px وتباعد أسطر 1.8 لراحة القراءة بالعربية. نفك كل قطعة ونرقّمها ونضع براغيها في كيس معلَّم باسمها، ثم نعيد تركيبها في بيتك الجديد.</p>
+    <p class="t-small">نص ثانوي: 14px</p>
+  </div>
+
+  <!-- ============ BUTTONS ============ -->
+  <h2 class="doc-h">3. الأزرار</h2>
+  <div class="panel" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <a class="btn btn-accent" href="#">احسب التكلفة</a>
+    <a class="btn btn-primary" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>اتصل الآن</a>
+    <a class="btn btn-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>واتساب</a>
+    <a class="btn btn-outline" href="#">تفاصيل الخدمة</a>
+    <span style="background:var(--primary);padding:10px;border-radius:12px"><a class="btn btn-ghost" href="#">زر شفاف على خلفية داكنة</a></span>
+  </div>
+  <p class="t-small">حركة بسيطة عند التمرير (رفع 1px + ظل)، وحلقة تركيز واضحة للوحة المفاتيح، وتتوقف الحركة إن طلب المستخدم تقليلها.</p>
+
+  <!-- ============ DESKTOP MOCK ============ -->
+  <h2 class="doc-h">4. نموذج الصفحة الرئيسية (Desktop)</h2>
+  <p class="doc-p"><b>العنصر المميز للهوية: "خط المسار"</b>، خط متقطع يصل بين نقطتين (من بيتك القديم إلى الجديد). يظهر خفيفًا في خلفية القسم الأول، ويربط خطوات العمل. هذا بديل للقوالب المكررة (شاحنة كبيرة + صورة مخزون) المستخدمة عند المنافسين.</p>
+
+  <div class="mock">
+    <nav class="nav" aria-label="رئيسي">
+      <span class="logo"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E9A23B" stroke-width="2.2" stroke-linecap="round"><path d="M3 17h2l2-6h8l3 6h3"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/><path d="M9 11V7h5v4" stroke="#fff"/></svg></span>الناقل</span>
+      <ul><li><a href="#">الخدمات ▾</a></li><li><a href="#">داخل الرياض ▾</a></li><li><a href="#">بين المدن ▾</a></li><li><a href="#">الأسعار</a></li><li><a href="#">المدونة</a></li><li><a href="#">من نحن</a></li></ul>
+      <span class="cta"><a class="btn btn-primary" href="#">اتصل</a><a class="btn btn-wa" href="#">واتساب</a></span>
+    </nav>
+
+    <section class="hero">
+      <svg class="route-bg" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 420 C 200 380, 260 220, 460 240 S 760 380, 900 220 S 1100 80, 1240 120" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12"/>
+        <path d="M-20 120 C 180 160, 300 60, 520 90 S 820 200, 1240 40" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 10"/>
+        <circle cx="460" cy="240" r="7" fill="var(--accent)"/><circle cx="900" cy="220" r="7" fill="var(--accent)"/>
+      </svg>
+      <div class="grid">
+        <div>
+          <span class="kicker" style="background:rgba(255,255,255,.1);color:var(--accent)">نقل · فك وتركيب · تغليف</span>
+          <h2 class="t-h1">شركة نقل عفش بالرياض</h2>
+          <p class="lead">نتولى نقل بيتك من الفك والتغليف حتى إعادة التركيب في بيتك الجديد، مع خطة واضحة وسعر مكتوب قبل البدء.</p>
+          <div class="actions">
+            <a class="btn btn-accent" href="#">احسب التكلفة التقديرية</a>
+            <a class="btn btn-wa" href="#">اطلب عرض سعر عبر واتساب</a>
+          </div>
+          <div class="trust">
+            <span>✓ <b>سجل تجاري</b> ظاهر ويمكن التحقق منه</span>
+            <span>✓ <b>عرض سعر مكتوب</b> قبل البدء</span>
+            <span>✓ <b>تقييماتنا على Google</b></span>
+          </div>
+        </div>
+        <div class="estimator" aria-label="حاسبة تقديرية">
+          <h3>كم تكلفة نقل عفشك؟</h3>
+          <p class="t-small" style="margin:0">تقدير مبدئي خلال 30 ثانية</p>
+          <div class="row"><span class="opt">شقة</span><span class="opt on">فيلا</span></div>
+          <div class="row"><span class="opt">3 غرف أو أقل</span><span class="opt on">4 غرف أو أكثر</span></div>
+          <div class="row"><span class="opt on">مع فك وتركيب</span><span class="opt">نقل فقط</span></div>
+          <div class="result">التقدير المبدئي: <b>[نطاق من جدول الأسعار]</b><br><span class="t-small">السعر النهائي بعد المعاينة</span></div>
+          <a class="btn btn-accent" style="width:100%;justify-content:center" href="#">أرسل التفاصيل عبر واتساب</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="kicker">خدماتنا</span>
+      <h2 class="t-h2">كل ما يحتاجه نقل بيتك، من فريق واحد</h2>
+      <div class="cards">
+        <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3 class="t-h3">فك وتركيب الأثاث</h3><p>غرف النوم والدواليب والمطابخ: ترقيم كل قطعة وإعادة تركيبها.</p><span class="more">تفاصيل الخدمة ←</span></a>
+        <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><h3 class="t-h3">تغليف العفش</h3><p>مواد مناسبة لكل قطعة: نايلون، فقاعات، كراتين، وحماية للزوايا.</p><span class="more">تفاصيل الخدمة ←</span></a>
+        <a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3 class="t-h3">الدينا وسيارات النقل</h3><p>السيارة المناسبة لحجم عفشك، مع العمال والفك والتركيب.</p><span class="more">تفاصيل الخدمة ←</span></a>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--surface)">
+      <span class="kicker">كيف نعمل</span>
+      <h2 class="t-h2">من أول رسالة حتى آخر قطعة</h2>
+      <div class="steps">
+        <svg class="line" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="100" y2="2" stroke="var(--primary-500)" stroke-width="1" stroke-dasharray="2 2"/></svg>
+        <div class="step"><span class="dot">1</span><h4>تواصل</h4><p>اتصال أو واتساب بصور العفش</p></div>
+        <div class="step"><span class="dot">2</span><h4>معاينة وسعر</h4><p>عرض مكتوب بالبنود</p></div>
+        <div class="step"><span class="dot">3</span><h4>فك وتغليف</h4><p>ترقيم وحماية كل قطعة</p></div>
+        <div class="step"><span class="dot">4</span><h4>نقل</h4><p>سيارة مناسبة وتحميل مرتب</p></div>
+        <div class="step"><span class="dot">✓</span><h4>تركيب</h4><p>في بيتك الجديد</p></div>
+      </div>
+      <div class="note"><b>ملاحظة من الميدان</b>في عمائر وسط الرياض القديمة بلا مصاعد، نفك الدواليب الكبيرة بالكامل قبل النزول بالدرج بدل تعريضها للخدش. (مثال على صندوق المحتوى الفريد، والنص الفعلي من الشركة)</div>
+    </section>
+
+    <section class="section faq">
+      <span class="kicker">أسئلة شائعة</span>
+      <h2 class="t-h2" style="margin-bottom:18px">قبل أن تحجز</h2>
+      <details open><summary>هل الفك والتركيب مشمول في السعر؟</summary><p class="t-small">مثال لإجابة: يُحدد في العرض المكتوب بندًا بندًا.</p></details>
+      <details><summary>كم يستغرق نقل شقة داخل الرياض؟</summary><p class="t-small">...</p></details>
+    </section>
+
+    <footer class="footer">
+      <div class="cols">
+        <div><h5>شركة الناقل</h5>نقل العفش داخل الرياض بالفك والتركيب والتغليف.<br>السجل التجاري: [Q5]<br>الرقم الضريبي: [Q5]</div>
+        <div><h5>الخدمات</h5><a href="#">فك وتركيب</a><a href="#">تغليف</a><a href="#">الدينا</a><a href="#">الشقق والفلل</a></div>
+        <div><h5>مناطق الخدمة</h5><a href="#">شمال الرياض</a><a href="#">شرق الرياض</a><a href="#">غرب الرياض</a><a href="#">جنوب الرياض</a></div>
+        <div><h5>تواصل</h5>[الهاتف Q2]<br>[واتساب Q2]<br>[العنوان أو منطقة الخدمة Q3]<br>[الساعات Q4]</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ MOBILE ============ -->
+  <h2 class="doc-h">5. نموذج الموبايل</h2>
+  <p class="doc-p">شريط ثابت أسفل الشاشة: [اتصل] [واتساب]، ومساحته محجوزة فلا يغطي المحتوى ولا يسبب إزاحة. القائمة ☰ تفتح لوحة بالأقسام نفسها. الحاسبة تأتي بعد الأزرار مباشرة.</p>
+  <div class="phones">
+    <div class="phone">
+      <div class="scr">
+        <nav class="nav"><span class="logo"><span class="mark" style="width:32px;height:32px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E9A23B" stroke-width="2.4"><path d="M3 17h2l2-6h8l3 6h3"/></svg></span>الناقل</span><span class="burger">☰</span></nav>
+        <section class="hero">
+          <svg class="route-bg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 420 C 80 380, 120 220, 200 240 S 330 300, 410 120" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12"/></svg>
+          <div class="grid">
+            <div>
+              <h2 class="t-h1">شركة نقل عفش بالرياض</h2>
+              <p class="lead">من الفك والتغليف حتى التركيب في بيتك الجديد، بسعر مكتوب قبل البدء.</p>
+              <div class="actions"><a class="btn btn-accent" href="#" style="width:100%;justify-content:center">احسب التكلفة التقديرية</a></div>
+            </div>
+          </div>
+        </section>
+        <section class="section">
+          <h2 class="t-h2">خدماتنا</h2>
+          <div class="cards">
+            <a class="card" href="#"><h3 class="t-h3">فك وتركيب الأثاث</h3><p>ترقيم كل قطعة وإعادة تركيبها.</p><span class="more">تفاصيل ←</span></a>
+            <a class="card" href="#"><h3 class="t-h3">تغليف العفش</h3><p>مواد مناسبة لكل قطعة.</p><span class="more">تفاصيل ←</span></a>
+          </div>
+        </section>
+      </div>
+      <div class="bar"><a class="btn btn-primary" href="#">📞 اتصل</a><a class="btn btn-wa" href="#">واتساب</a></div>
+    </div>
+  </div>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <h2 class="doc-h">6. مبادئ التصميم</h2>
+  <div class="panel">
+    <ul>
+      <li><b>الثقة قبل الزخرفة:</b> مساحات بيضاء واسعة، ولون أساسي داكن، ولون مساعد واحد للفعل.</li>
+      <li><b>الفعل واضح دائمًا:</b> زر الاتصال وزر واتساب مرئيان في كل لحظة على الموبايل.</li>
+      <li><b>لون مساعد واحد فقط</b> للأزرار الرئيسية والتمييز، ولا ألوان إضافية للزينة.</li>
+      <li><b>أيقونات خطية بسيطة</b> (SVG داخلي، بلا مكتبة أيقونات).</li>
+      <li><b>حركة خفيفة:</b> تمرير وتركيز فقط. لا سلايدر، ولا حركة عند التمرير، ولا نوافذ منبثقة.</li>
+      <li><b>الأداء جزء من التصميم:</b> الصورة الأولى واحدة ومضغوطة، بلا فيديو في الخلفية، وبلا خطوط إضافية.</li>
+      <li><b>إمكانية الوصول:</b> تباين AA كحد أدنى، وحلقات تركيز، ومساحات لمس لا تقل عن 44px، و<code>lang="ar" dir="rtl"</code>.</li>
+    </ul>
+  </div>
+  <p class="t-small" style="margin:24px 0 60px">ملف المعاينة: design/DESIGN_PREVIEW.html · الوثيقة: DESIGN_SYSTEM.md</p>
+</main>
+
+<script>
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
+    document.body.dataset.accent = b.dataset.set;
+    document.querySelectorAll('[data-set]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const map = {A:['#E9A23B','#9A6212'],B:['#F2683C','#C2410C'],C:['#34C38F','#0F7A55']}[b.dataset.set];
+    document.querySelector('.acc-hex').textContent = map[0];
+    document.querySelector('.acc-ink-hex').textContent = map[1];
+  }));
+</script>
+</body>
+</html>

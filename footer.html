@@ -1,0 +1,104 @@
+<!--
+  شريط CTA الختامي + التذييل + أزرار التواصل العائمة. يُعدَّل هنا فقط، ثم: npm run build.
+  NAP (الاسم، العنوان، الهاتف) من scripts/site.json فقط، ليطابق ملف Google Business حرفيًا.
+  data-site="key": قيمة من site.json. data-label: وصف البيان إن كان ناقصًا.
+-->
+<section class="bg-surface pt-16 lg:pt-24" aria-label="اطلب عرض سعر">
+  <div class="container-site relative z-10">
+    <div class="cta-band">
+      <svg class="route-line" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-20 330C200 300 300 160 520 190S860 330 1000 170 1160 60 1240 80" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" vector-effect="non-scaling-stroke"/></svg>
+      <div class="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="kicker text-accent">خطوة واحدة تفصلك عن نقل مرتب</p>
+          <h2 class="text-[28px] leading-snug lg:text-[40px]">أرسل صور عفشك، ونرد عليك بخطة وعرض سعر مكتوب</h2>
+          <p class="mt-4 text-lg text-soft-ink">أخبرنا بنوع السكن والحي الحالي والجديد وموعدك المفضل. المعاينة مجانية، والسعر النهائي تعرفه قبل أن نبدأ.</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+          <a data-wa href="#" class="btn btn-wa btn-lg" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>راسلنا على واتساب</a>
+          <a data-tel href="#" class="btn btn-ghost btn-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span dir="ltr" data-site="phoneDisplay" data-label="رقم الهاتف"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="relative -mt-24 bg-primary-900 pt-40 text-[15.5px] text-footer-ink">
+  <div class="container-site grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr] lg:gap-12">
+    <div>
+      <a href="/" class="flex items-center gap-3 text-white no-underline hover:no-underline" aria-label="شركة الناقل: الصفحة الرئيسية">
+        <img src="/assets/images/logo-mark.svg" alt="" width="48" height="48" class="size-12 rounded-xl ring-1 ring-white/15">
+        <span class="text-[26px] font-extrabold">الناقل</span>
+      </a>
+      <p class="mt-4 max-w-sm leading-8">شركة نقل عفش في الرياض: فك وتركيب، وتغليف بمواد ضمن الخدمة، ودينات بكل الأحجام، ونقل إلى جميع مدن المملكة. ننقل العفش منذ <span data-site="foundingYear" data-label="سنة التأسيس"></span>.</p>
+      <ul class="mt-5 grid gap-2 text-[15px]">
+        <li class="flex items-center gap-2"><svg class="size-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مجانية قبل التسعير</li>
+        <li class="flex items-center gap-2"><svg class="size-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>عرض سعر مكتوب بالبنود</li>
+        <li class="flex items-center gap-2"><svg class="size-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>مواد التغليف ضمن الخدمة</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-4 text-[17px] text-white">الخدمات</h2>
+      <ul class="grid gap-1">
+        <li data-page="services"><a href="/services/" class="block py-1 text-footer-ink no-underline hover:text-accent">كل الخدمات</a></li>
+        <li data-page="da"><a href="/services/disassembly-assembly/" class="block py-1 text-footer-ink no-underline hover:text-accent">فك وتركيب الأثاث</a></li>
+        <li data-page="pk"><a href="/services/furniture-packing/" class="block py-1 text-footer-ink no-underline hover:text-accent">تغليف العفش</a></li>
+        <li data-page="st"><a href="/services/furniture-storage/" class="block py-1 text-footer-ink no-underline hover:text-accent">تخزين العفش</a></li>
+        <li data-page="dy"><a href="/services/dyna-moving-truck/" class="block py-1 text-footer-ink no-underline hover:text-accent">الدينا وسيارات النقل</a></li>
+        <li data-page="va"><a href="/services/villa-apartment-moving/" class="block py-1 text-footer-ink no-underline hover:text-accent">نقل الشقق والفلل</a></li>
+        <li data-page="of"><a href="/services/office-moving/" class="block py-1 text-footer-ink no-underline hover:text-accent">نقل المكاتب</a></li>
+        <li data-page="ac"><a href="/services/ac-moving/" class="block py-1 text-footer-ink no-underline hover:text-accent">فك ونقل المكيفات</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-4 text-[17px] text-white">مناطق الخدمة</h2>
+      <ul class="grid gap-1">
+        <li data-page="within"><a href="/moving-within-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">نقل عفش داخل الرياض</a></li>
+        <li data-page="north"><a href="/moving-within-riyadh/north-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">شمال الرياض</a></li>
+        <li data-page="east"><a href="/moving-within-riyadh/east-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">شرق الرياض</a></li>
+        <li data-page="west"><a href="/moving-within-riyadh/west-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">غرب الرياض</a></li>
+        <li data-page="south"><a href="/moving-within-riyadh/south-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">جنوب الرياض</a></li>
+        <li data-page="cities"><a href="/moving-from-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">النقل من الرياض إلى المدن</a></li>
+      </ul>
+      <h2 class="mb-3 mt-7 text-[17px] text-white">دليل النقل</h2>
+      <ul class="grid gap-1">
+        <li data-page="prices"><a href="/prices/" class="block py-1 text-footer-ink no-underline hover:text-accent">أسعار نقل العفش</a></li>
+        <li data-page="best"><a href="/best-moving-company-riyadh/" class="block py-1 text-footer-ink no-underline hover:text-accent">كيف تختار شركة نقل</a></li>
+        <li data-page="blog"><a href="/blog/" class="block py-1 text-footer-ink no-underline hover:text-accent">المدونة</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="mb-4 text-[17px] text-white">تواصل معنا</h2>
+      <a data-tel href="#" class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-white no-underline hover:border-accent hover:no-underline">
+        <span class="grid size-11 place-items-center rounded-xl bg-accent text-primary"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span><span class="block text-[13px] text-footer-ink">اتصل بنا</span><span class="block font-bold" dir="ltr" data-site="phoneDisplay" data-label="رقم الهاتف"></span></span>
+      </a>
+      <a data-wa href="#" class="mt-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-white no-underline hover:border-wa hover:no-underline" rel="noopener">
+        <span class="grid size-11 place-items-center rounded-xl bg-wa text-primary"><svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg></span>
+        <span><span class="block text-[13px] text-footer-ink">واتساب</span><span class="block font-bold">أرسل صور العفش</span></span>
+      </a>
+      <p class="mt-5 flex gap-2 leading-7"><svg class="mt-1 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-site="hoursDisplay" data-label="ساعات العمل"></span></p>
+      <p class="mt-2 flex gap-2 leading-7"><svg class="mt-1 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-site="areaServedText" data-label="منطقة الخدمة"></span></p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-site flex flex-wrap items-center justify-between gap-3 py-5 text-sm">
+      <p>© 2026 شركة الناقل. جميع الحقوق محفوظة.</p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-1">
+        <li data-page="about"><a href="/about/" class="text-footer-ink hover:text-accent">من نحن</a></li>
+        <li data-page="faq"><a href="/faq/" class="text-footer-ink hover:text-accent">الأسئلة الشائعة</a></li>
+        <li data-page="contact"><a href="/contact/" class="text-footer-ink hover:text-accent">اتصل بنا</a></li>
+        <li data-page="privacy"><a href="/privacy-policy/" class="text-footer-ink hover:text-accent">سياسة الخصوصية</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- أزرار التواصل العائمة: في كل الصفحات وكل الشاشات -->
+<div class="float-cta">
+  <a data-wa href="#" class="float-btn float-wa" rel="noopener" aria-label="راسلنا على واتساب"><span class="float-label">واتساب</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg></a>
+  <a data-tel href="#" class="float-btn float-tel" aria-label="اتصل بنا"><span class="float-label">اتصل الآن</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>

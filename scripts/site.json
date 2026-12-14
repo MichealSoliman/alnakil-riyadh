@@ -1,0 +1,58 @@
+{
+  "_readme": "مصدر الحقيقة الوحيد لبيانات الشركة (D15). أي قيمة null تظهر في نسخة التطوير كعلامة [Qx] صفراء، وتمنع بناء نسخة الإنتاج. لا تُكتب هذه البيانات يدويًا في أي صفحة.",
+  "name": "شركة الناقل",
+  "shortName": "الناقل",
+  "nameEn": "Alnakil",
+  "tagline": "نقل العفش داخل الرياض بالفك والتركيب والتغليف",
+  "domain": "https://alnakil-riyadh.example",
+  "_domain": "مؤقت: نطاق .example محجوز للتجربة ولا يعمل على الإنترنت. فحص النشر يرفضه حتى يُستبدل بالنطاق الحقيقي (Q1)",
+  "phone": "+966583863772",
+  "_phone": "Q2: بصيغة دولية +9665XXXXXXXX",
+  "phoneDisplay": "058 386 3772",
+  "_phoneDisplay": "Q2: كما يُعرض للزائر، مثل 05X XXX XXXX",
+  "whatsapp": "966583863772",
+  "_whatsapp": "Q2: أرقام فقط بالصيغة الدولية بلا +، مثل 9665XXXXXXXX",
+  "email": null,
+  "serviceAreaOnly": true,
+  "_serviceAreaOnly": "Q3: true = نشاط يخدم المنطقة بلا عنوان معلن، false = يوجد عنوان فعلي يُعلن (يملأ address)",
+  "address": null,
+  "_address": "Q3: { \"street\": \"\", \"district\": \"\", \"city\": \"الرياض\", \"postalCode\": \"\", \"country\": \"SA\", \"mapUrl\": \"\" }",
+  "areaServedText": "نخدم جميع أحياء الرياض، وننقل إلى جميع مدن المملكة",
+  "hoursDisplay": "على مدار الساعة، طوال أيام الأسبوع",
+  "_hoursDisplay": "Q4: نص يُعرض، مثل: يوميًا من 8 صباحًا إلى 10 مساءً",
+  "openingHours": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  ],
+  "_openingHours": "Q4: [{ \"days\": [\"Saturday\",\"Sunday\"], \"opens\": \"08:00\", \"closes\": \"22:00\" }]",
+  "cr": null,
+  "_cr": "لا يوجد سجل تجاري حاليًا (إجابة 13 ديسمبر 2026): سطر السجل محذوف من التذييل",
+  "vat": null,
+  "foundingYear": 2015,
+  "logo": null,
+  "_logo": "Q10: مسار ملف SVG للشعار داخل src/assets/images/",
+  "googleProfileUrl": null,
+  "social": [],
+  "_social": "Q12: [{ \"name\": \"X\", \"url\": \"https://...\" }]",
+  "prices": null,
+  "_prices": "Q11: جدول الأسعار الحقيقي. ما دام null لا تظهر الحاسبة (D49) ويظهر نموذج طلب عرض السعر بدلها",
+  "defaultWaMessage": "السلام عليكم، أريد عرض سعر لنقل عفش داخل الرياض",
+  "author": {
+    "name": "فريق شركة الناقل",
+    "type": "Organization"
+  },
+  "freeInspection": true,
+  "priceFrom": 250,
+  "priceCurrency": "SAR"
+}

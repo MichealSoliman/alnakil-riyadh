@@ -1,0 +1,108 @@
+<!--
+  القائمة العلوية: تُعدَّل هنا فقط، ثم: npm run build (تُنسخ داخل كل صفحة في مكان علامة @navbar).
+  data-page="id": يُحذف العنصر تلقائيًا ما دامت الصفحة غير منشورة (لا روابط لصفحات غير موجودة).
+  data-tel / data-wa: الرقم يُملأ من scripts/site.json.
+-->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">تخطَّ إلى المحتوى</a>
+<div class="topbar">
+  <div class="container-site flex h-10 items-center justify-between gap-6">
+    <p class="flex items-center gap-5">
+      <span class="flex items-center gap-1.5"><svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-site="hoursDisplay" data-label="ساعات العمل"></span></span>
+      <span class="flex items-center gap-1.5"><svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>جميع أحياء الرياض، وإلى كل مدن المملكة</span>
+      <span class="flex items-center gap-1.5"><svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مجانية قبل التسعير</span>
+    </p>
+    <a data-tel href="#" class="flex items-center gap-1.5 font-bold" dir="ltr"><span data-site="phoneDisplay" data-label="رقم الهاتف"></span></a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container-site flex h-[70px] items-center justify-between gap-4 lg:h-[84px]">
+    <a href="/" class="flex items-center gap-3 text-primary no-underline hover:no-underline" aria-label="شركة الناقل: الصفحة الرئيسية">
+      <img src="/assets/images/logo-mark.svg" alt="" width="48" height="48" class="size-11 lg:size-12">
+      <span class="leading-tight"><span class="block text-[24px] font-extrabold lg:text-[26px]">الناقل</span><span class="block text-[12.5px] font-semibold text-muted">نقل عفش بالرياض منذ <span data-site="foundingYear" data-label="سنة التأسيس"></span></span></span>
+    </a>
+
+    <nav aria-label="القائمة الرئيسية" class="hidden lg:block">
+      <ul class="flex items-center gap-7 text-[16px]">
+        <li class="nav-item relative" data-page="services">
+          <a href="/services/" class="nav-link">الخدمات<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-drop">
+            <a href="/services/">كل الخدمات</a>
+            <a href="/services/disassembly-assembly/" data-page="da">فك وتركيب الأثاث</a>
+            <a href="/services/furniture-packing/" data-page="pk">تغليف العفش</a>
+            <a href="/services/furniture-storage/" data-page="st">تخزين العفش</a>
+            <a href="/services/dyna-moving-truck/" data-page="dy">الدينا وسيارات النقل</a>
+            <a href="/services/villa-apartment-moving/" data-page="va">نقل الشقق والفلل</a>
+            <a href="/services/office-moving/" data-page="of">نقل المكاتب</a>
+            <a href="/services/ac-moving/" data-page="ac">فك ونقل المكيفات</a>
+          </div>
+        </li>
+        <li class="nav-item relative" data-page="within">
+          <a href="/moving-within-riyadh/" class="nav-link">داخل الرياض<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-drop">
+            <a href="/moving-within-riyadh/">نقل عفش داخل الرياض</a>
+            <a href="/moving-within-riyadh/north-riyadh/" data-page="north">شمال الرياض</a>
+            <a href="/moving-within-riyadh/east-riyadh/" data-page="east">شرق الرياض</a>
+            <a href="/moving-within-riyadh/west-riyadh/" data-page="west">غرب الرياض</a>
+            <a href="/moving-within-riyadh/south-riyadh/" data-page="south">جنوب الرياض</a>
+          </div>
+        </li>
+        <li class="nav-item relative" data-page="cities">
+          <a href="/moving-from-riyadh/" class="nav-link">بين المدن<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="nav-drop">
+            <a href="/moving-from-riyadh/">كل المدن</a>
+            <a href="/moving-from-riyadh/jeddah/" data-page="jeddah">جدة</a>
+            <a href="/moving-from-riyadh/dammam/" data-page="dammam">الدمام والخبر</a>
+            <a href="/moving-from-riyadh/makkah/" data-page="makkah">مكة</a>
+            <a href="/moving-from-riyadh/madinah/" data-page="madinah">المدينة المنورة</a>
+            <a href="/moving-from-riyadh/qassim/" data-page="qassim">القصيم</a>
+          </div>
+        </li>
+        <li class="nav-item relative" data-page="prices"><a href="/prices/" class="nav-link">الأسعار</a></li>
+        <li class="nav-item relative" data-page="blog"><a href="/blog/" class="nav-link">المدونة</a></li>
+        <li class="nav-item relative" data-page="about"><a href="/about/" class="nav-link">من نحن</a></li>
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-2 lg:flex">
+      <a data-tel href="#" class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>اتصل بنا</a>
+      <a data-wa href="#" class="btn btn-accent btn-sm" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>اطلب عرض سعر</a>
+    </div>
+
+    <!-- قائمة الموبايل: <details> تعمل بلا JS، والروابط موجودة في HTML -->
+    <details class="mobile-nav lg:hidden">
+      <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-xl border border-line [&::-webkit-details-marker]:hidden" aria-label="القائمة"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="القائمة الرئيسية (الموبايل)" class="absolute inset-x-0 top-full max-h-[calc(100dvh-70px)] overflow-y-auto border-b border-line bg-white px-5 pb-6 shadow-lg">
+        <ul>
+          <li class="border-b border-line py-2" data-page="services">
+            <a href="/services/" class="block py-1.5 font-bold text-primary no-underline">كل الخدمات</a>
+            <ul class="ps-4">
+              <li data-page="da"><a href="/services/disassembly-assembly/" class="block py-1.5 text-primary no-underline">فك وتركيب الأثاث</a></li>
+              <li data-page="pk"><a href="/services/furniture-packing/" class="block py-1.5 text-primary no-underline">تغليف العفش</a></li>
+              <li data-page="st"><a href="/services/furniture-storage/" class="block py-1.5 text-primary no-underline">تخزين العفش</a></li>
+              <li data-page="dy"><a href="/services/dyna-moving-truck/" class="block py-1.5 text-primary no-underline">الدينا وسيارات النقل</a></li>
+              <li data-page="va"><a href="/services/villa-apartment-moving/" class="block py-1.5 text-primary no-underline">نقل الشقق والفلل</a></li>
+              <li data-page="of"><a href="/services/office-moving/" class="block py-1.5 text-primary no-underline">نقل المكاتب</a></li>
+              <li data-page="ac"><a href="/services/ac-moving/" class="block py-1.5 text-primary no-underline">فك ونقل المكيفات</a></li>
+            </ul>
+          </li>
+          <li class="border-b border-line py-2" data-page="within">
+            <a href="/moving-within-riyadh/" class="block py-1.5 font-bold text-primary no-underline">نقل عفش داخل الرياض</a>
+            <ul class="ps-4">
+              <li data-page="north"><a href="/moving-within-riyadh/north-riyadh/" class="block py-1.5 text-primary no-underline">شمال الرياض</a></li>
+              <li data-page="east"><a href="/moving-within-riyadh/east-riyadh/" class="block py-1.5 text-primary no-underline">شرق الرياض</a></li>
+              <li data-page="west"><a href="/moving-within-riyadh/west-riyadh/" class="block py-1.5 text-primary no-underline">غرب الرياض</a></li>
+              <li data-page="south"><a href="/moving-within-riyadh/south-riyadh/" class="block py-1.5 text-primary no-underline">جنوب الرياض</a></li>
+            </ul>
+          </li>
+          <li class="border-b border-line py-2" data-page="cities">
+            <a href="/moving-from-riyadh/" class="block py-1.5 font-bold text-primary no-underline">النقل بين المدن</a>
+          </li>
+          <li class="border-b border-line py-2" data-page="prices"><a href="/prices/" class="block py-1.5 font-bold text-primary no-underline">الأسعار</a></li>
+          <li class="border-b border-line py-2" data-page="blog"><a href="/blog/" class="block py-1.5 font-bold text-primary no-underline">المدونة</a></li>
+          <li class="border-b border-line py-2" data-page="about"><a href="/about/" class="block py-1.5 font-bold text-primary no-underline">من نحن</a></li>
+          <li class="py-2" data-page="contact"><a href="/contact/" class="block py-1.5 font-bold text-primary no-underline">اتصل بنا</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
