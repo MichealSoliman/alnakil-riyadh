@@ -1,0 +1,8 @@
+# نهايات أسطر موحدة (LF) على كل الأجهزة: .htaccess والبناء يعتمدان عليها
+* text=auto eol=lf
+*.webp binary
+*.jpeg binary
+*.png binary
+*.ico binary
+*.woff2 binary
+*.xlsx binary

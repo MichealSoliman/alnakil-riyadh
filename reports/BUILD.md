@@ -7,9 +7,9 @@
 ```
 index.html                    الصفحة الرئيسية
 404.html
-about/  services/  moving-within-riyadh/  contact/ ...   مجلد لكل صفحة فيه index.html
+about/  services/  moving-from-riyadh/  blog/  contact/ ...   مجلد لكل صفحة فيه index.html
 navbar.html                   القائمة العلوية: تُعدَّل هنا مرة واحدة
-footer.html                   شريط التواصل + التذييل + شريط الموبايل: يُعدَّل هنا مرة واحدة
+footer.html                   شريط التواصل + التذييل + الأزرار العائمة: يُعدَّل هنا مرة واحدة
 style.css                     ناتج Tailwind (لا يُعدَّل يدويًا)
 tailwind.config.js            ألوان وقياسات الهوية
 assets/css/tailwind.css       مصدر CSS (المكونات: الأزرار، البطاقات...)
@@ -17,6 +17,7 @@ assets/js/main.js             قائمة الموبايل + نموذج واتس�
 assets/fonts/                 خط Cairo (ترخيص OFL)
 assets/images/                الصور
 .htaccess  robots.txt  sitemap.xml  favicon.ico
+vercel.json                   إعدادات نسخة Vercel (ينشر dist/ فقط)
 package.json
 scripts/                      أدوات التحديث والفحص + site.json + pages.json (لا تُرفع)
 reports/                      ملفات التخطيط والتقارير (لا تُرفع)
@@ -30,7 +31,9 @@ reports/                      ملفات التخطيط والتقارير (لا
 | `npm run build` | يحدّث كل الصفحات في مكانها: Header وFooter من navbar.html وfooter.html، و`<head>`، والأرقام، وstyle.css، والـ Sitemap |
 | `npm run check` | فحص SEO والجودة |
 | `npm run serve` | معاينة على http://localhost:8080 |
-| `npm run build:prod` ثم `npm run check:prod` | **قبل الرفع**: المسودات تصبح noindex ومحجوبة 404، ويتوقف عند أي بيان ناقص |
+| `npm test` | يفتح كل الصفحات في متصفح حقيقي على 4 مقاسات، ويختبر القائمة والنموذج والأزرار |
+| `npm run release` | **قبل كل رفع**: بناء النشر + الفحص + اختبار المتصفح. يتوقف عند أي مشكلة |
+| `npm run export` | ينسخ ملفات الموقع فقط إلى `dist/` (يستخدمه Vercel) |
 
 ## 3. ماذا يحدّث `npm run build` داخل كل صفحة
 
@@ -46,7 +49,7 @@ reports/                      ملفات التخطيط والتقارير (لا
 | `data-if="articles"` | الصفحات المنشورة | القسم مخفي (`hidden`) حتى تُنشر صفحاته |
 | روابط `<a href="/x/">` داخل `<main>` | حالة الصفحة | لصفحة غير منشورة تتحول نصًا `<span data-link>`، وتعود رابطًا تلقائيًا عند نشرها |
 
-**كل ما عدا ذلك داخل `<main>` تكتبه وتعدّله مباشرة في الصفحة.** تشغيل الأمر مرتين لا يغير شيئًا (مُختبر).
+**كل ما عدا ذلك داخل `<main>` تكتبه وتعدّله مباشرة في الصفحة**، والبناء يرتب الأسطر والإزاحة تلقائيًا (`scripts/format.js`). تشغيل الأمر مرتين لا يغير شيئًا (مُختبر).
 
 ## 4. علامات المسودة
 
@@ -63,16 +66,25 @@ reports/                      ملفات التخطيط والتقارير (لا
 
 ## 6. إضافة صفحة
 
-1. سجّلها في `scripts/pages.json` (Title وMeta فريدة، والأب، والحالة `draft`).
-2. انسخ صفحة من نفس النوع إلى مجلدها الجديد، وغيّر محتوى `<main>` فقط.
-3. `npm run build && npm run check`.
-4. بعد اعتماد المحتوى وخلوه من العلامات: `status: "ready"` وحدّث `lastmod`.
+1. سجّلها في `scripts/pages.json`: معرّف، ومسار، وأب، وTitle ووصف فريدان، والحالة `planned`.
+2. `npm run new -- المعرّف` ينشئ الملف بالتصميم الحالي ويحوّل الحالة إلى `draft`.
+3. اكتب المحتوى داخل `<main>`، ثم `npm run build && npm run check`.
+4. بعد اعتماد المحتوى: `status: "ready"` وحدّث `lastmod`، ثم `npm run release`.
+
+**عند تغيير رابط صفحة منشورة:** أضف تحويل 301 في `.htaccess` بين علامتي `redirects:start` و`redirects:end` (البناء يحتفظ به).
 
 ## 7. الرفع إلى Hostinger
 
-بعد `npm run build:prod && npm run check:prod` بلا أخطاء، ارفع إلى `public_html`:
-`index.html`، و`404.html`، ومجلدات الصفحات، و`assets/`، و`style.css`، و`.htaccess`، و`robots.txt`، و`sitemap.xml`، و`favicon.ico`.
-**لا ترفع** `node_modules/` و`scripts/` و`reports/`. وإن رُفعت بالخطأ فـ `.htaccess` يحجبها (404)، ويحجب أيضًا `navbar.html` و`footer.html` و`package.json` و`tailwind.config.js`.
+الموقع على Hostinger = محتوى المستودع (الفرع main):
+
+1. `npm run release` بلا أخطاء.
+2. `git add -A && git commit -m "وصف التعديل" && git push`.
+3. من hPanel ← Git ← Deploy (أو تلقائيًا إن كان Auto Deployment مفعّلًا).
+
+عند الرفع اليدوي: ارفع محتوى `dist/` بعد `npm run export`، **مع ملف `.htaccess`** من الجذر.
+ملفات `scripts/` و`reports/` وغيرها من ملفات التطوير محجوبة في `.htaccess` (404).
+
+وسم Google Search Console محفوظ في `scripts/site.json` (`googleVerification`). لا تضفه في index.html لأن البناء يستبدل `<head>`.
 
 ## 8. قواعد أداء من القياس (D58)
 

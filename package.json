@@ -8,6 +8,9 @@
     "build:prod": "node scripts/build.js --prod",
     "check": "node scripts/check.js",
     "check:prod": "node scripts/check.js --prod",
+    "test": "node scripts/test-browser.js",
+    "release": "npm run build:prod && npm run check:prod && npm test",
+    "export": "node scripts/export.js",
     "serve": "node scripts/serve.js",
     "new": "node scripts/new-page.js"
   },

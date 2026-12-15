@@ -6,7 +6,8 @@
 //      navbar.html و footer.html يُكتبان مرة واحدة ويُنسخان داخل كل صفحة (لا JS fetch: الروابط في HTML لـ Google)
 //   3) روابط الهاتف وواتساب وبيانات الشركة من scripts/site.json (data-tel، data-wa، data-site)
 //   4) الروابط الداخلية: رابط لصفحة غير منشورة يتحول نصًا، ويعود رابطًا تلقائيًا عند نشرها
-//   5) style.css (Tailwind) و sitemap.xml و robots.txt و .htaccess
+//   5) تنسيق HTML داخل <main> (scripts/format.js) دون تغيير الشكل
+//   6) style.css (Tailwind) و sitemap.xml و robots.txt و .htaccess
 // الاستخدام:  npm run build        (التطوير: الصفحات ready + draft)
 //             npm run build:prod   (النشر: ready فقط، والمسودات noindex ومحجوبة 404 في .htaccess)
 "use strict";
@@ -21,6 +22,7 @@ const PROD = process.argv.includes("--prod");
 const { esc, missing, telHref, waHref, abs } = require("./helpers.js");
 const schema = require("./schema.js");
 const icon = require("./icons.js");
+const { formatMain } = require("./format.js");
 
 const site = JSON.parse(fs.readFileSync(path.join(__dirname, "site.json"), "utf8"));
 const allPages = JSON.parse(fs.readFileSync(path.join(__dirname, "pages.json"), "utf8")).pages;
@@ -80,8 +82,7 @@ function trail(p) {
   let cur = p;
   while (cur) {
     out.unshift(cur);
-    const parentId = cur.type === "neighborhood" && cur.region && published.has(cur.region) ? cur.region : cur.parent;
-    cur = parentId ? all.get(parentId) : null;
+    cur = cur.parent ? all.get(cur.parent) : null;
   }
   return out;
 }
@@ -103,7 +104,7 @@ function cardsHtml(p, args) {
   const items = ids.map((id) => published.get(id)).filter(Boolean);
   if (!items.length) return "";
   return `<ul class="mt-8 grid gap-5 ${cols}">${items
-    .map((t) => `<li><a class="card h-full" href="${t.path}">${t.icon && icon[t.icon] ? `<span class="card-icon">${icon[t.icon]}</span>` : ""}<strong class="block text-[20px] font-extrabold leading-snug">${esc(t.nav || t.crumb)}</strong>${t.card ? `<span class="mt-2 block text-[15.5px] leading-7 text-muted">${esc(t.card)}</span>` : ""}<span class="card-more">${esc(more)} ←</span></a></li>`)
+    .map((t) => `\n<li><a class="card h-full" href="${t.path}">${t.icon && icon[t.icon] ? `<span class="card-icon">${icon[t.icon]}</span>` : ""}<strong class="block text-[20px] font-extrabold leading-snug">${esc(t.nav || t.crumb)}</strong>${t.card ? `<span class="mt-2 block text-[15.5px] leading-7 text-muted">${esc(t.card)}</span>` : ""}<span class="card-more">${esc(more)} ←</span></a></li>`)
     .join("")}</ul>`;
 }
 
@@ -236,6 +237,8 @@ for (const p of existing) {
   const headEl = root.querySelector("head");
   if (!headEl) { errors.push(`[${p.path}] لا يوجد <head>`); continue; }
   headEl.replaceWith(headHtml(ctx, schemaJson));
+  const mainEl = root.querySelector("main");
+  if (mainEl) mainEl.replaceWith(formatMain(mainEl));
   html = root.toString();
   if (!/^<!DOCTYPE html>/i.test(html.trimStart())) html = "<!DOCTYPE html>\n" + html.trimStart();
 
@@ -257,7 +260,7 @@ fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 // .htaccess: يُولّد من القالب، مع الحفاظ على التحويلات اليدوية بين علامتي redirects
 const htPath = path.join(ROOT, ".htaccess");
 const oldHt = fs.existsSync(htPath) ? fs.readFileSync(htPath, "utf8") : "";
-const keep = (oldHt.match(/# redirects:start\n([\s\S]*?)# redirects:end/) || [, "# RewriteRule ^old-path/?$ /new-path/ [L,R=301]\n"])[1];
+const keep = (oldHt.match(/# redirects:start\r?\n([\s\S]*?)# redirects:end/) || [, "# RewriteRule ^old-path/?$ /new-path/ [L,R=301]\n"])[1];
 const host = site.domain ? new URL(site.domain).host : "domain.invalid";
 // الصفحات الموجودة غير المنشورة (مسودات في وضع النشر) تُرجع 404 للزوار وGoogle
 const hidden = existing.filter((p) => !published.has(p.id) && p.type !== "error").map((p) => `RewriteRule ${p.path === "/" ? "^$" : "^" + p.path.slice(1).replace(/[.]/g, "\\.") + "?$"} - [R=404,L]`).join("\n");
@@ -274,7 +277,7 @@ console.log(`\nتحديث الموقع (${PROD ? "وضع النشر" : "وضع �
 console.log(`style.css ${kb(fs.statSync(path.join(ROOT, "style.css")).size)} | main.js ${kb(fs.statSync(path.join(ROOT, "assets/js/main.js")).size)}`);
 for (const r of report) console.log(`  ${(r.live ? "✓" : "·")} ${r.status.padEnd(5)} ${r.path.padEnd(40)} ${kb(r.bytes).padStart(8)}${r.missing ? `  ناقص: ${r.missing}` : ""}${r.pending.length ? `  روابط تنتظر: ${r.pending.join(", ")}` : ""}`);
 const notYet = allPages.filter((p) => !fs.existsSync(fileOf(p)));
-console.log(`\nلم تُنشأ بعد: ${notYet.filter((p) => p.status !== "conditional").length} مخططة، ${notYet.filter((p) => p.status === "conditional").length} مشروطة ببيانات العميل`);
+if (notYet.length) console.log(`\nمسجلة ولم تُنشأ بعد: ${notYet.map((p) => p.id).join(", ")}`);
 if (missingAll.size) console.log(`\nبيانات ناقصة من الشركة (${missingAll.size}):\n  ` + [...missingAll].sort().join("\n  "));
 if (unconfirmed.size) console.log(`\nادعاءات تحتاج تأكيد الشركة (${unconfirmed.size}):\n  ` + [...unconfirmed].join("\n  "));
 if (errors.length) {

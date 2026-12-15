@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // فحص SEO والجودة على صفحات الموقع في الجذر (SITE_ARCHITECTURE §10، D39). شغّل npm run build قبله.
-//   node build/check.js          فحص التطوير: الأخطاء البنيوية تفشل، ونواقص المحتوى تنبيهات
-//   node build/check.js --prod   فحص الإنتاج: أي علامة نقص أو رابط مؤقت أو رابط مخطط غير منفذ = خطأ
+//   node scripts/check.js         فحص التطوير: الأخطاء البنيوية تفشل، ونواقص المحتوى تنبيهات
+//   node scripts/check.js --prod   فحص الإنتاج: أي علامة نقص أو رابط مؤقت أو رابط مخطط غير منفذ = خطأ
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const { parse } = require("node-html-parser");
 
 const ROOT = path.resolve(__dirname, "..");
-const DIST = ROOT; // جذر المشروع هو الموقع
+const DIST = ROOT; // جذر المشروع هو الموقع (D59)
 const PROD = process.argv.includes("--prod");
 const linkMap = require("../reports/research/linking/link_map.js");
 const registry = JSON.parse(fs.readFileSync(path.join(__dirname, "pages.json"), "utf8")).pages;

@@ -76,7 +76,6 @@
   .kicker::before { content: ""; @apply h-[3px] w-7 rounded-full bg-accent; }
   .page-hero .kicker, .on-dark .kicker { @apply text-accent; }
   .section { @apply py-16 lg:py-24; }
-  .section-sm { @apply py-12 lg:py-16; }
   .section-title { @apply text-[27px] leading-[1.35] lg:text-[40px] lg:leading-[1.3]; }
   .section-head { @apply mb-10 max-w-3xl lg:mb-12; }
   .section-head p { @apply mt-4 text-lg leading-[1.9] text-muted; }
@@ -129,10 +128,6 @@
   .card h3 { @apply text-xl; }
   .card p { @apply mt-2 text-[15.5px] leading-7 text-muted; }
   .card-more { @apply mt-auto inline-flex items-center gap-1 pt-4 text-[15px] font-bold text-accent-ink; }
-
-  /* صندوق "ملاحظة من الميدان" */
-  .field-note { @apply my-6 rounded-xl border-s-4 border-accent bg-accent-soft px-5 py-4; }
-  .field-note > strong:first-child { @apply mb-1 block; }
 
   /* علامات المسودة: لا تُنشر (npm run check:prod) */
   .todo { @apply rounded bg-yellow-200 px-1 text-sm font-bold text-yellow-900; }

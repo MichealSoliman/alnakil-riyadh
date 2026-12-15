@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 const DIST = path.resolve(__dirname, "..");
-const BLOCKED = /^\/(node_modules|scripts|reports|\.cache|\.vscode)(\/|$)|^\/(package(-lock)?\.json|tailwind\.config\.js|navbar\.html|footer\.html|\.htaccess|\.gitignore|assets\/css\/tailwind\.css)$|\.md$/;
+const BLOCKED = /^\/(node_modules|scripts|reports|dist|\.cache|\.vscode)(\/|$)|^\/(package(-lock)?\.json|tailwind\.config\.js|navbar\.html|footer\.html|vercel\.json|\.htaccess|\.gitignore|assets\/css\/tailwind\.css)$|\.md$/;
 const PORT = Number(process.env.PORT || 8080);
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webp": "image/webp", ".avif": "image/avif", ".jpg": "image/jpeg" };
 

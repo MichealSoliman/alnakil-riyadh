@@ -75,7 +75,7 @@ function build(ctx, trail) {
   graph.unshift(webpage);
 
   // Service: لا تُنتج نتيجة منسقة في Google، لكنها توضح الخدمة والمزود. تُستخدم فقط في صفحات الخدمات والمناطق
-  if (p.serviceType && ["service", "region", "neighborhood", "hub", "city"].includes(p.type))
+  if (p.serviceType && ["service", "hub", "city"].includes(p.type))
     graph.push({
       "@type": "Service",
       "@id": url + "#service",
