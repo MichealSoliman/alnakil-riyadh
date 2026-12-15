@@ -32,7 +32,7 @@ const missingAll = new Set();
 const unconfirmed = new Set();
 
 /* ---------- 1. ملفات الصفحات الموجودة في الجذر ---------- */
-const SKIP = new Set(["node_modules", "reports", "scripts", "assets", ".cache", ".vscode", ".git"]);
+const SKIP = new Set(["node_modules", "reports", "scripts", "assets", "dist", ".cache", ".vscode", ".git"]);
 const fileOf = (p) => path.join(ROOT, p.path === "/404.html" ? "404.html" : p.path, p.path === "/404.html" ? "" : "index.html");
 const found = [];
 (function walk(dir) {
@@ -137,6 +137,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="preload" href="/assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=${cssVer}">
 <meta name="theme-color" content="#102d31">
+${p.id === "home" && site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : ""}
 ${isErr ? "" : `<meta property="og:type" content="${p.type === "article" ? "article" : "website"}">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="${esc(site.name)}">
