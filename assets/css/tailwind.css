@@ -27,6 +27,9 @@
 }
 
 @layer base {
+  /* الإطارات المائلة حول الصور لا توسع الصفحة على الشاشات الصغيرة (clip لا يعطل sticky) */
+  main { overflow-x: clip; }
+
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; scroll-behavior: smooth; }
   body {
     @apply bg-white font-sans text-primary antialiased;

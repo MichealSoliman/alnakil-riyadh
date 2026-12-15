@@ -13,7 +13,7 @@ const PROD = process.argv.includes("--prod");
 const linkMap = require("../reports/research/linking/link_map.js");
 const registry = JSON.parse(fs.readFileSync(path.join(__dirname, "pages.json"), "utf8")).pages;
 const statusOf = new Map(registry.map((p) => [p.path, p.status]));
-const SKIP = new Set(["node_modules", "reports", "scripts", "assets", ".cache", ".vscode", ".git"]);
+const SKIP = new Set(["node_modules", "reports", "scripts", "dist", "assets", ".cache", ".vscode", ".git"]);
 
 const errors = [];
 const warns = [];
